@@ -13,123 +13,120 @@
   :root{
     --bg:#F6F2EF; --card:#FDFCFB; --ink:#4D3533; --ink2:#7A6562; --muted:#9C8D8A;
     --line:#EAE3DE; --teal:#5E9C8B; --teal-d:#3F7A6B; --teal-l:#E8F1EE;
-    --amber:#B98A3E; --amber-l:#F7EFE2;
+    --wood:#E4D8CE; --amber:#B98A3E;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
   body{
     font-family:"IBM Plex Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    -webkit-font-smoothing:antialiased;
-    padding:0 0 40px;
-    min-height:100vh;
+    -webkit-font-smoothing:antialiased;padding:0 0 40px;min-height:100vh;
   }
-  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  .wrap{max-width:820px;margin:0 auto;padding:0 14px}
 
-  /* top bar */
   header{
     position:sticky;top:0;z-index:20;
-    background:rgba(246,242,239,.92);
-    backdrop-filter:saturate(140%) blur(10px);
+    background:rgba(246,242,239,.93);backdrop-filter:saturate(140%) blur(10px);
     border-bottom:1px solid var(--line);
   }
-  .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 12px}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0 8px}
   .brand{display:flex;align-items:baseline;gap:8px;min-width:0}
-  .brand h1{
-    font-family:"Noto Naskh Arabic",serif;font-weight:700;
-    font-size:23px;line-height:1.2;margin:0;letter-spacing:0;
-  }
-  .livechip{
-    display:inline-flex;align-items:center;gap:5px;
-    background:var(--teal-l);color:var(--teal-d);
-    font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;
-    border:1px solid #D5E6E0;
-  }
-  .right{display:flex;align-items:center;gap:10px}
-  .clock{
-    font-variant-numeric:tabular-nums;font-weight:600;font-size:16px;color:var(--ink);
-    letter-spacing:.5px;
-  }
-  .clock small{display:block;font-size:10px;font-weight:400;color:var(--muted);text-align:center;margin-top:-2px}
-
+  .brand h1{font-family:"Noto Naskh Arabic",serif;font-weight:700;font-size:22px;line-height:1.2;margin:0}
+  .livechip{display:inline-flex;align-items:center;gap:5px;background:var(--teal-l);color:var(--teal-d);
+    font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:999px;border:1px solid #D5E6E0}
+  .clock{font-variant-numeric:tabular-nums;font-weight:600;font-size:15px;letter-spacing:.5px}
+  .clock small{display:block;font-size:9.5px;font-weight:400;color:var(--muted);text-align:center;margin-top:-2px}
   .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block;flex:0 0 auto}
   .dot.pulse{animation:pulse 1.6s ease-in-out infinite}
   @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.85)}}
   .dot.grey{background:#BFB2AE}
-  .dot.amber{background:var(--amber)}
+  .conn{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink2);padding-bottom:9px;flex-wrap:wrap}
+  .conn b{font-weight:600;color:var(--ink)}
 
-  .conn{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink2);padding-bottom:10px}
-  .conn b{font-weight:600}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px 8px;text-align:center}
+  .stat b{display:block;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.25}
+  .stat span{display:block;font-size:11px;color:var(--muted);margin-top:1px}
 
-  /* stats */
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 6px}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center}
-  .stat b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.25}
-  .stat span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+  .strip{display:grid;gap:6px;margin:10px 0 2px}
+  .strip .srow{display:flex;align-items:center;gap:8px;background:var(--teal-l);border:1px solid #D5E6E0;
+    border-radius:11px;padding:7px 10px;font-size:12px;color:var(--ink)}
+  .strip .srow .st{margin-inline-start:auto;font-variant-numeric:tabular-nums;font-weight:600;color:var(--teal-d);font-size:13px}
+  .strip .srow .tt{color:var(--ink2);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .strip .idle{background:#F4EFEB;border:1px solid #E9E0DA;color:var(--muted);font-size:11.5px;padding:7px 10px;border-radius:11px}
 
-  section{margin-top:22px}
-  .sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px}
-  .sh h2{
-    font-family:"Noto Naskh Arabic",serif;font-size:17px;font-weight:700;margin:0;
+  section{margin-top:18px}
+  .sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 9px}
+  .sh h2{font-family:"Noto Naskh Arabic",serif;font-size:16px;font-weight:700;margin:0}
+  .sh .hint{font-size:11px;color:var(--muted)}
+
+  /* ---------- the floor ---------- */
+  .rooms{display:grid;gap:12px}
+  @media(min-width:660px){
+    .rooms{grid-template-columns:1fr 1fr}
+    .room.wide{grid-column:1 / -1}
   }
-  .sh .hint{font-size:11.5px;color:var(--muted)}
+  .room{
+    position:relative;overflow:hidden;
+    background:linear-gradient(#FBF8F5,#F8F3EF);
+    border:1px solid var(--line);border-radius:18px;padding:11px 11px 13px;
+  }
+  .room::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(#E4DAD3 1px, transparent 1px);
+    background-size:15px 15px;opacity:.5;
+  }
+  .rhead{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 9px}
+  .rname{font-family:"Noto Naskh Arabic",serif;font-weight:700;font-size:14.5px}
+  .rmeta{font-size:10.5px;color:var(--muted);white-space:nowrap}
+  .rmeta b{color:var(--teal-d);font-weight:600}
+  .floor{position:relative;display:grid;gap:9px}
+  @media(min-width:520px){.floor{grid-template-columns:1fr 1fr}}
 
-  /* running cards */
-  .run{display:grid;gap:10px}
-  .rcard{
-    background:var(--card);border:1px solid var(--line);border-right:3px solid var(--teal);
-    border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;
+  .desk{
+    position:relative;background:var(--card);border:1px solid var(--line);border-radius:13px;
+    padding:8px 10px 9px;box-shadow:0 1px 2px rgba(77,53,51,.04);
   }
-  .rcard .who{font-weight:600;font-size:15px}
-  .rcard .role{font-size:11.5px;color:var(--muted);margin-top:1px}
-  .rcard .task{font-size:13px;color:var(--ink2);margin-top:6px;line-height:1.5}
-  .rcard .timer{
-    font-variant-numeric:tabular-nums;font-weight:600;font-size:19px;color:var(--teal-d);
-    white-space:nowrap;letter-spacing:.5px;
+  .desk.on{border-color:#BCD9CF;box-shadow:0 0 0 1px #DCEBE5 inset,0 5px 16px rgba(94,156,139,.16)}
+  .dtop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+  .mon{
+    width:30px;height:19px;border-radius:4px;background:#DFD6D0;position:relative;flex:0 0 auto;
+    box-shadow:inset 0 -4px 0 rgba(0,0,0,.06);
   }
-  .rcard .tlabel{font-size:10.5px;color:var(--muted);text-align:left;margin-top:1px}
+  .mon::after{content:"";position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);
+    width:10px;height:4px;background:#DFD6D0;border-radius:0 0 3px 3px}
+  .desk.on .mon{background:var(--teal);box-shadow:0 0 12px rgba(94,156,139,.75),inset 0 -4px 0 rgba(0,0,0,.12)}
+  .desk.on .mon::after{background:var(--teal)}
+  .desk.done .mon{background:#A9C7BD}
+  .desk.done .mon::after{background:#A9C7BD}
+  .dstate{font-size:10px;font-weight:600;padding:2px 7px;border-radius:999px;background:#F1ECE9;color:var(--muted);white-space:nowrap}
+  .desk.on .dstate{background:var(--teal-l);color:var(--teal-d)}
+  .desk.done .dstate{background:#EFF3F1;color:#6C8A80}
+  .dname{font-weight:600;font-size:13.5px;line-height:1.3}
+  .dname i{font-style:normal;font-weight:400;font-size:10.5px;color:var(--muted);margin-inline-start:5px}
+  .dtask{font-size:11.5px;color:var(--ink2);line-height:1.45;margin-top:2px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:17px}
+  .dtime{font-size:11px;color:var(--muted);margin-top:5px;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:5px}
+  .dtime b{color:var(--teal-d);font-weight:600}
+  .desk.on .dtime b{font-size:13px}
+  .deskfloor{height:3px;border-radius:2px;background:var(--wood);margin-top:7px;opacity:.8}
+  .desk.on .deskfloor{background:#9FC7B9}
 
-  .empty{
-    background:var(--card);border:1px dashed #DED4CE;border-radius:14px;padding:16px;
-    font-size:13px;color:var(--ink2);line-height:1.6;
-  }
-
-  /* team grid */
-  .team{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-  @media(min-width:560px){.team{grid-template-columns:repeat(3,1fr)}}
-  .mcard{
-    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;
-    min-height:104px;display:flex;flex-direction:column;gap:6px;
-  }
-  .mcard.on{border-color:#CFE3DC;box-shadow:0 0 0 1px #E3EFEA inset}
-  .mh{display:flex;align-items:center;justify-content:space-between;gap:6px}
-  .mname{font-weight:600;font-size:14px}
-  .badge{font-size:10px;font-weight:600;padding:2px 7px;border-radius:999px;white-space:nowrap}
-  .badge.on{background:var(--teal-l);color:var(--teal-d)}
-  .badge.off{background:#F1ECE9;color:var(--muted)}
-  .badge.done{background:#EFF3F1;color:#6C8A80}
-  .mrole{font-size:11px;color:var(--muted)}
-  .mtask{font-size:12px;color:var(--ink2);line-height:1.5;flex:1;
-    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  .mfoot{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
-  .mfoot b{color:var(--teal-d);font-weight:600}
+  .empty{background:var(--card);border:1px dashed #DED4CE;border-radius:13px;padding:14px;font-size:12.5px;color:var(--ink2);line-height:1.6}
 
   /* feed */
   .feed{display:grid;gap:0}
-  .frow{
-    display:flex;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.55;
-  }
+  .frow{display:flex;gap:9px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.55}
   .frow:last-child{border-bottom:0}
-  .ftime{font-variant-numeric:tabular-nums;color:var(--muted);font-size:11.5px;white-space:nowrap;padding-top:2px;min-width:46px}
+  .ftime{font-variant-numeric:tabular-nums;color:var(--muted);font-size:11px;white-space:nowrap;padding-top:2px;min-width:44px}
   .fbody{flex:1;min-width:0}
   .fbody b{font-weight:600}
-  .fbody .fdet{color:var(--ink2);font-size:12px;display:block;margin-top:1px}
+  .fbody .fdet{color:var(--ink2);font-size:11.5px;display:block;margin-top:1px}
   .fbody a{color:var(--teal-d);text-decoration:none;border-bottom:1px solid #CBE0D8}
-  .ftag{font-size:10.5px;color:var(--teal-d);background:var(--teal-l);padding:1px 6px;border-radius:6px;margin-inline-start:5px}
+  .ftag{font-size:10px;color:var(--teal-d);background:var(--teal-l);padding:1px 6px;border-radius:6px;margin-inline-start:5px}
 
-  footer{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--ink2);line-height:1.75}
+  footer{margin-top:22px;border-top:1px solid var(--line);padding-top:12px;font-size:11.5px;color:var(--ink2);line-height:1.75}
   footer b{color:var(--ink)}
-  footer a{color:var(--teal-d)}
-  .note{background:#FBF7F2;border:1px solid #EFE6DC;border-radius:12px;padding:12px;margin-top:14px;font-size:12px;color:var(--ink2);line-height:1.7}
+  .note{background:#FBF7F2;border:1px solid #EFE6DC;border-radius:12px;padding:11px;margin-top:12px;font-size:11.5px;color:var(--ink2);line-height:1.7}
   .note b{color:var(--ink)}
 </style>
 </head>
@@ -139,11 +136,9 @@
     <div class="bar">
       <div class="brand">
         <h1>مكتب التيم</h1>
-        <span class="livechip"><span class="dot pulse" id="liveDot"></span> لايف</span>
+        <span class="livechip"><span class="dot pulse"></span> لايف</span>
       </div>
-      <div class="right">
-        <div class="clock"><span id="clock">--:--:--</span><small>القاهرة</small></div>
-      </div>
+      <div class="clock"><span id="clock">--:--:--</span><small>القاهرة</small></div>
     </div>
     <div class="conn"><span class="dot" id="connDot"></span><span id="conn">بيوصل للسجل…</span></div>
   </div>
@@ -151,19 +146,16 @@
 
 <div class="wrap">
   <div class="stats">
-    <div class="stat"><b id="sRunning">٠</b><span>شغالين دلوقتي</span></div>
-    <div class="stat"><b id="sDone">٠</b><span>خلصوا النهاردة</span></div>
+    <div class="stat"><b id="sRunning">0</b><span>شغالين دلوقتي</span></div>
+    <div class="stat"><b id="sDone">0</b><span>خلصوا النهاردة</span></div>
     <div class="stat"><b id="sLast">—</b><span>آخر حدث</span></div>
   </div>
 
-  <section>
-    <div class="sh"><h2>شغالين دلوقتي</h2><span class="hint" id="runHint"></span></div>
-    <div class="run" id="runList"></div>
-  </section>
+  <div class="strip" id="strip"></div>
 
   <section>
-    <div class="sh"><h2>التيم</h2><span class="hint">٩ أعضاء</span></div>
-    <div class="team" id="team"></div>
+    <div class="sh"><h2>الدور</h2><span class="hint" id="floorHint"></span></div>
+    <div class="rooms" id="rooms"></div>
   </section>
 
   <section>
@@ -176,7 +168,7 @@
   <footer>
     <b>الصفحة دي بتقرا سجل الشغل كل ٣ ثواني.</b>
     اللي بيتسجل بيظهر لوحده من غير ما حد يعدّل الصفحة، واللي مش متسجل مش بيظهر.
-    الساعة والتايمرات بتتحرك على جهازك، لكن الكروت بتتغيّر لما يتحط حدث جديد في السجل.
+    الساعة والتايمرات بتتحرك على جهازك، لكن المكتب بيتغيّر لما يتحط حدث جديد في السجل.
     <br>
     <span id="counts"></span>
   </footer>
@@ -194,37 +186,36 @@
     {id:"maryam", name:"مريم",  role:"سيرش",     model:"ChatGPT"},
     {id:"tareq",  name:"طارق",  role:"سكيلز",    model:"ChatGPT"},
     {id:"salma",  name:"سلمى",  role:"صور",      model:"Gemini"},
-    {id:"anas",   name:"أنس",   role:"فيديو",    model:"Google Flow"},
-    {id:"dina",   name:"دينا",  role:"كود",      model:"Claude"},
     {id:"hala",   name:"هالة",  role:"صور ٢",    model:"TAAFT Muse"},
+    {id:"anas",   name:"أنس",   role:"فيديو",    model:"Google Flow"},
     {id:"rami",   name:"رامي",  role:"فيديو ٢",  model:"TAAFT"},
+    {id:"dina",   name:"دينا",  role:"كود",      model:"Claude"},
     {id:"nour",   name:"نور",   role:"صوت",      model:"Gemini TTS"}
   ];
   var BY_ID = {};
   MEMBERS.forEach(function(m){ BY_ID[m.id] = m; });
 
+  var ROOMS = [
+    {id:"lead",  name:"القيادة والبحث", members:["hassan","maryam","tareq"], wide:true},
+    {id:"image", name:"قسم الصور",     members:["salma","hala"]},
+    {id:"video", name:"قسم الفيديو",   members:["anas","rami"]},
+    {id:"code",  name:"قسم الكود",     members:["dina"]},
+    {id:"voice", name:"قسم الصوت",     members:["nour"]}
+  ];
+
   var events = [];
   var lastOk = 0;
-  var firstTry = 0;
   var seq = 0;
-
   var $ = function(id){ return document.getElementById(id); };
 
-  var AR = "٠١٢٣٤٥٦٧٨٩";
-  function ar(s){ return String(s).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
+  function ar(s){ return String(s); }
   function p2(n){ return (n<10?"0":"")+n; }
   function cairoParts(d){
     var f = new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
     return f.format(d).split(":").map(Number);
   }
-  function clockText(d){
-    var p = cairoParts(d);
-    return ar(p2(p[0])+":"+p2(p[1])+":"+p2(p[2]));
-  }
-  function hm(d){
-    var p = cairoParts(d);
-    return ar(p2(p[0])+":"+p2(p[1]));
-  }
+  function clockText(d){ var p = cairoParts(d); return ar(p2(p[0])+":"+p2(p[1])+":"+p2(p[2])); }
+  function hm(d){ var p = cairoParts(d); return ar(p2(p[0])+":"+p2(p[1])); }
   function cairoDayKey(d){
     return new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
   }
@@ -241,8 +232,12 @@
     if(m < 60) return "قبل " + ar(m) + (m === 1 ? " دقيقة" : (m === 2 ? " دقيقتين" : " دقيقة"));
     var h = Math.floor(m/60);
     if(h < 24) return "قبل " + ar(h) + (h === 1 ? " ساعة" : " ساعات");
-    var d = Math.floor(h/24);
-    return "قبل " + ar(d) + " يوم";
+    return "قبل " + ar(Math.floor(h/24)) + " يوم";
+  }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];
+    });
   }
 
   /* ---------- data ---------- */
@@ -268,9 +263,7 @@
     function clean(){ try{ delete window[name]; }catch(e){ window[name] = undefined; } if(s.parentNode) s.parentNode.removeChild(s); }
     window[name] = function(data){
       if(settled) return; settled = true; clean();
-      events = parseTable(data);
-      lastOk = Date.now();
-      render();
+      events = parseTable(data); lastOk = Date.now(); render();
     };
     s.onerror = function(){ if(settled) return; settled = true; clean(); fail(); };
     s.src = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=responseHandler:" + name + "&sheet=" + encodeURIComponent(SHEET) + "&_=" + Date.now();
@@ -279,14 +272,12 @@
   }
 
   function fail(){
-    var now = Date.now();
-    var el = $("conn"), d = $("connDot");
     if(lastOk){
-      d.className = "dot amber";
-      el.innerHTML = "السجل مش راد من <b>" + ago(now - lastOk) + "</b> — اللي تحت آخر حالة وصلت";
+      $("connDot").className = "dot grey";
+      $("conn").innerHTML = "السجل مش راد من <b>" + ago(Date.now() - lastOk) + "</b> — اللي تحت آخر حالة وصلت";
     } else {
-      d.className = "dot amber";
-      el.textContent = "مش قادر أوصل للسجل";
+      $("connDot").className = "dot grey";
+      $("conn").textContent = "مش قادر أوصل للسجل";
     }
   }
 
@@ -307,13 +298,40 @@
       if(mine[j].tid === last.tid && mine[j].kind === "start"){ start = mine[j]; break; }
     }
     if(last.kind === "note" && start === last){
-      // a note with no start of its own is information, not a running task
-      return {status:"idle", task:last.task, at:last.ts, took:null, detail:last.detail};
+      return {status:"note", task:last.task, at:last.ts, detail:last.detail};
     }
     return {status:"running", task:last.task || start.task, start:start.ts, lastAt:last.ts, detail:last.detail, link:last.link};
   }
 
   /* ---------- render ---------- */
+  function deskHTML(m, st, now){
+    var cls = "desk", chip = "مستني", task = "مفيش شغل مسجل لسه", time = "";
+    if(st.status === "running"){
+      cls = "desk on"; chip = "شغال";
+      task = st.task || "شغال";
+      time = '<b data-start="' + st.start.toISOString() + '">' + dur(now - st.start) + '</b> من ' + hm(st.start);
+    } else if(st.status === "idle"){
+      cls = "desk done"; chip = "خلص";
+      task = st.task || "شغل خلص";
+      var sameDay = cairoDayKey(st.at) === cairoDayKey(new Date(now));
+      time = "خلص " + (sameDay ? hm(st.at) : ago(now - st.at)) + (st.took ? " · خد " + dur(st.took) : "");
+    } else if(st.status === "note"){
+      cls = "desk"; chip = "آخر شغل";
+      task = st.task || "";
+      time = "آخر تحديث " + hm(st.at) + " · من غير إغلاق";
+    } else {
+      task = "مفيش شغل مسجل لسه";
+      time = "";
+    }
+    return '<div class="' + cls + '">' +
+      '<div class="dtop"><span class="mon"></span><span class="dstate">' + chip + '</span></div>' +
+      '<div class="dname">' + esc(m.name) + '<i>' + esc(m.role) + ' · ' + esc(m.model) + '</i></div>' +
+      '<div class="dtask">' + esc(task) + '</div>' +
+      '<div class="dtime">' + time + '</div>' +
+      '<div class="deskfloor"></div>' +
+    '</div>';
+  }
+
   function render(){
     var now = Date.now();
     var states = {};
@@ -321,78 +339,55 @@
 
     var running = MEMBERS.filter(function(m){ return states[m.id].status === "running"; });
     var todayKey = cairoDayKey(new Date());
-    var doneToday = events.filter(function(e){ return e.kind === "done" && cairoDayKey(e.ts) === todayKey; });
+    var doneToday = MEMBERS.filter(function(m){
+      var s = states[m.id];
+      return s.status === "idle" && s.at && cairoDayKey(s.at) === todayKey;
+    });
+    var lastEv = events.length ? events[events.length - 1] : null;
 
     $("sRunning").textContent = ar(running.length);
     $("sDone").textContent = ar(doneToday.length);
-    var lastEv = events.length ? events[events.length - 1] : null;
     $("sLast").textContent = lastEv ? hm(lastEv.ts) : "—";
+    $("floorHint").textContent = ar(running.length) + " من " + ar(MEMBERS.length) + " على الشغل";
 
-    // connection line
     if(lastOk){
       $("connDot").className = "dot pulse";
       $("conn").innerHTML = "متصل بالسجل · بيتحدّث كل ٣ ثواني" + (lastEv ? " · آخر حدث <b>" + ago(now - lastEv.ts) + "</b>" : "");
     }
 
-    // running cards
-    var rl = $("runList");
-    rl.innerHTML = "";
-    if(!running.length){
-      var e = document.createElement("div");
-      e.className = "empty";
-      e.innerHTML = lastEv
-        ? "مفيش حد شغال دلوقتي. آخر حدث في السجل كان <b>" + ago(now - lastEv.ts) + "</b> الساعة " + hm(lastEv.ts) + "."
-        : "السجل لسه فاضي. أول ما يتحط حدث، هيظهر هنا لوحده.";
-      rl.appendChild(e);
-      $("runHint").textContent = "";
-    } else {
-      $("runHint").textContent = ar(running.length) + " من " + ar(MEMBERS.length);
-      running.sort(function(a,b){ return states[b.id].start - states[a.id].start; }).forEach(function(m){
+    var strip = $("strip");
+    strip.innerHTML = "";
+    if(running.length){
+      running.slice().sort(function(a,b){ return states[b.id].start - states[a.id].start; }).forEach(function(m){
         var st = states[m.id];
-        var card = document.createElement("div");
-        card.className = "rcard";
-        card.innerHTML =
-          '<div style="min-width:0">' +
-            '<div class="who">' + esc(m.name) + '</div>' +
-            '<div class="role">' + esc(m.role) + ' · ' + esc(m.model) + '</div>' +
-            '<div class="task">' + esc(st.task || "شغال") + '</div>' +
-          '</div>' +
-          '<div style="text-align:left">' +
-            '<div class="timer" data-start="' + st.start.toISOString() + '">' + dur(now - st.start) + '</div>' +
-            '<div class="tlabel">من ' + hm(st.start) + '</div>' +
-          '</div>';
-        rl.appendChild(card);
+        var row = document.createElement("div");
+        row.className = "srow";
+        row.innerHTML = '<span class="dot pulse"></span><b>' + esc(m.name) + '</b>' +
+          '<span class="tt">' + esc(st.task || "شغال") + '</span>' +
+          '<span class="st" data-start="' + st.start.toISOString() + '">' + dur(now - st.start) + '</span>';
+        strip.appendChild(row);
       });
+    } else {
+      var idle = document.createElement("div");
+      idle.className = "idle";
+      idle.textContent = lastEv ? "مفيش حد شغال دلوقتي · آخر حدث " + ago(now - lastEv.ts) : "السجل لسه فاضي";
+      strip.appendChild(idle);
     }
 
-    // team grid
-    var team = $("team");
-    team.innerHTML = "";
-    MEMBERS.forEach(function(m){
-      var st = states[m.id];
-      var cls = "mcard", badge = '<span class="badge off">مستني</span>', task = "مفيش شغل مسجل لسه", foot = "";
-      if(st.status === "running"){
-        cls = "mcard on";
-        badge = '<span class="badge on">شغال</span>';
-        task = st.task || "شغال";
-        foot = '<span data-start="' + st.start.toISOString() + '">' + dur(now - st.start) + '</span> شغال من ' + hm(st.start);
-      } else if(st.status === "idle"){
-        cls = "mcard";
-        badge = '<span class="badge done">خلص</span>';
-        task = st.task || "شغل خلص";
-        foot = "خلص " + hm(st.at) + (st.took ? " · " + dur(st.took) : "");
-      }
-      var d = document.createElement("div");
-      d.className = cls;
-      d.innerHTML =
-        '<div class="mh"><span class="mname">' + esc(m.name) + '</span>' + badge + '</div>' +
-        '<div class="mrole">' + esc(m.role) + ' · ' + esc(m.model) + '</div>' +
-        '<div class="mtask">' + esc(task) + '</div>' +
-        '<div class="mfoot">' + foot + '</div>';
-      team.appendChild(d);
+    var roomsEl = $("rooms");
+    roomsEl.innerHTML = "";
+    ROOMS.forEach(function(room){
+      var onCount = room.members.filter(function(id){ return states[id].status === "running"; }).length;
+      var el = document.createElement("div");
+      el.className = "room" + (room.wide ? " wide" : "");
+      var meta = room.members.length === 1 ? "عضو واحد" : ar(room.members.length) + " أعضاء";
+      if(onCount) meta += " · <b>" + ar(onCount) + " شغال</b>";
+      var floor = room.members.map(function(id){ return deskHTML(BY_ID[id], states[id], now); }).join("");
+      el.innerHTML = '<div class="rhead"><span class="rname">' + esc(room.name) + '</span><span class="rmeta">' + meta + '</span></div>' +
+                     '<div class="floor">' + floor + '</div>';
+      roomsEl.appendChild(el);
     });
 
-    // feed
     var feed = $("feed");
     feed.innerHTML = "";
     var items = events.filter(function(e){ return e.kind === "done" || e.kind === "note"; }).slice(-8).reverse();
@@ -416,7 +411,6 @@
     }
     $("feedHint").textContent = ar(items.length) + " حدث";
 
-    // stale note
     var note = $("staleNote");
     if(lastEv && (now - lastEv.ts) > 20 * 60 * 1000){
       note.hidden = false;
@@ -427,12 +421,6 @@
 
     $("counts").textContent = "السجل فيه " + ar(events.length) + " حدث" + (lastEv ? " · آخر حدث " + ago(now - lastEv.ts) : "");
     tick();
-  }
-
-  function esc(s){
-    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
-      return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];
-    });
   }
 
   function tick(){
@@ -449,7 +437,6 @@
     }
   }
 
-  /* ---------- boot ---------- */
   render();
   poll();
   setInterval(poll, POLL_MS);
