@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light">
+<title>مكتب التيم — لايف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F2EF; --card:#FDFCFB; --ink:#4D3533; --ink2:#7A6562; --muted:#9C8D8A;
+    --line:#EAE3DE; --teal:#5E9C8B; --teal-d:#3F7A6B; --teal-l:#E8F1EE;
+    --amber:#B98A3E; --amber-l:#F7EFE2;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+  body{
+    font-family:"IBM Plex Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding:0 0 40px;
+    min-height:100vh;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+  /* top bar */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(246,242,239,.92);
+    backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 12px}
+  .brand{display:flex;align-items:baseline;gap:8px;min-width:0}
+  .brand h1{
+    font-family:"Noto Naskh Arabic",serif;font-weight:700;
+    font-size:23px;line-height:1.2;margin:0;letter-spacing:0;
+  }
+  .livechip{
+    display:inline-flex;align-items:center;gap:5px;
+    background:var(--teal-l);color:var(--teal-d);
+    font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;
+    border:1px solid #D5E6E0;
+  }
+  .right{display:flex;align-items:center;gap:10px}
+  .clock{
+    font-variant-numeric:tabular-nums;font-weight:600;font-size:16px;color:var(--ink);
+    letter-spacing:.5px;
+  }
+  .clock small{display:block;font-size:10px;font-weight:400;color:var(--muted);text-align:center;margin-top:-2px}
+
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block;flex:0 0 auto}
+  .dot.pulse{animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.85)}}
+  .dot.grey{background:#BFB2AE}
+  .dot.amber{background:var(--amber)}
+
+  .conn{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink2);padding-bottom:10px}
+  .conn b{font-weight:600}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 6px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center}
+  .stat b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.25}
+  .stat span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+
+  section{margin-top:22px}
+  .sh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px}
+  .sh h2{
+    font-family:"Noto Naskh Arabic",serif;font-size:17px;font-weight:700;margin:0;
+  }
+  .sh .hint{font-size:11.5px;color:var(--muted)}
+
+  /* running cards */
+  .run{display:grid;gap:10px}
+  .rcard{
+    background:var(--card);border:1px solid var(--line);border-right:3px solid var(--teal);
+    border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;
+  }
+  .rcard .who{font-weight:600;font-size:15px}
+  .rcard .role{font-size:11.5px;color:var(--muted);margin-top:1px}
+  .rcard .task{font-size:13px;color:var(--ink2);margin-top:6px;line-height:1.5}
+  .rcard .timer{
+    font-variant-numeric:tabular-nums;font-weight:600;font-size:19px;color:var(--teal-d);
+    white-space:nowrap;letter-spacing:.5px;
+  }
+  .rcard .tlabel{font-size:10.5px;color:var(--muted);text-align:left;margin-top:1px}
+
+  .empty{
+    background:var(--card);border:1px dashed #DED4CE;border-radius:14px;padding:16px;
+    font-size:13px;color:var(--ink2);line-height:1.6;
+  }
+
+  /* team grid */
+  .team{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media(min-width:560px){.team{grid-template-columns:repeat(3,1fr)}}
+  .mcard{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;
+    min-height:104px;display:flex;flex-direction:column;gap:6px;
+  }
+  .mcard.on{border-color:#CFE3DC;box-shadow:0 0 0 1px #E3EFEA inset}
+  .mh{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .mname{font-weight:600;font-size:14px}
+  .badge{font-size:10px;font-weight:600;padding:2px 7px;border-radius:999px;white-space:nowrap}
+  .badge.on{background:var(--teal-l);color:var(--teal-d)}
+  .badge.off{background:#F1ECE9;color:var(--muted)}
+  .badge.done{background:#EFF3F1;color:#6C8A80}
+  .mrole{font-size:11px;color:var(--muted)}
+  .mtask{font-size:12px;color:var(--ink2);line-height:1.5;flex:1;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .mfoot{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .mfoot b{color:var(--teal-d);font-weight:600}
+
+  /* feed */
+  .feed{display:grid;gap:0}
+  .frow{
+    display:flex;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.55;
+  }
+  .frow:last-child{border-bottom:0}
+  .ftime{font-variant-numeric:tabular-nums;color:var(--muted);font-size:11.5px;white-space:nowrap;padding-top:2px;min-width:46px}
+  .fbody{flex:1;min-width:0}
+  .fbody b{font-weight:600}
+  .fbody .fdet{color:var(--ink2);font-size:12px;display:block;margin-top:1px}
+  .fbody a{color:var(--teal-d);text-decoration:none;border-bottom:1px solid #CBE0D8}
+  .ftag{font-size:10.5px;color:var(--teal-d);background:var(--teal-l);padding:1px 6px;border-radius:6px;margin-inline-start:5px}
+
+  footer{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--ink2);line-height:1.75}
+  footer b{color:var(--ink)}
+  footer a{color:var(--teal-d)}
+  .note{background:#FBF7F2;border:1px solid #EFE6DC;border-radius:12px;padding:12px;margin-top:14px;font-size:12px;color:var(--ink2);line-height:1.7}
+  .note b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <div class="brand">
+        <h1>مكتب التيم</h1>
+        <span class="livechip"><span class="dot pulse" id="liveDot"></span> لايف</span>
+      </div>
+      <div class="right">
+        <div class="clock"><span id="clock">--:--:--</span><small>القاهرة</small></div>
+      </div>
+    </div>
+    <div class="conn"><span class="dot" id="connDot"></span><span id="conn">بيوصل للسجل…</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b id="sRunning">٠</b><span>شغالين دلوقتي</span></div>
+    <div class="stat"><b id="sDone">٠</b><span>خلصوا النهاردة</span></div>
+    <div class="stat"><b id="sLast">—</b><span>آخر حدث</span></div>
+  </div>
+
+  <section>
+    <div class="sh"><h2>شغالين دلوقتي</h2><span class="hint" id="runHint"></span></div>
+    <div class="run" id="runList"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>التيم</h2><span class="hint">٩ أعضاء</span></div>
+    <div class="team" id="team"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>آخر اللي حصل</h2><span class="hint" id="feedHint"></span></div>
+    <div class="feed" id="feed"></div>
+  </section>
+
+  <div class="note" id="staleNote" hidden></div>
+
+  <footer>
+    <b>الصفحة دي بتقرا سجل الشغل كل ٣ ثواني.</b>
+    اللي بيتسجل بيظهر لوحده من غير ما حد يعدّل الصفحة، واللي مش متسجل مش بيظهر.
+    الساعة والتايمرات بتتحرك على جهازك، لكن الكروت بتتغيّر لما يتحط حدث جديد في السجل.
+    <br>
+    <span id="counts"></span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var SHEET_ID = "1Zih_aowymCrkZvI8W7_gQFUfV62Mzz-3PiDRN9TQC34";
+  var SHEET = "events";
+  var POLL_MS = 3000;
+
+  var MEMBERS = [
+    {id:"hassan", name:"حسن",  role:"تيم ليدر", model:"ChatGPT"},
+    {id:"maryam", name:"مريم",  role:"سيرش",     model:"ChatGPT"},
+    {id:"tareq",  name:"طارق",  role:"سكيلز",    model:"ChatGPT"},
+    {id:"salma",  name:"سلمى",  role:"صور",      model:"Gemini"},
+    {id:"anas",   name:"أنس",   role:"فيديو",    model:"Google Flow"},
+    {id:"dina",   name:"دينا",  role:"كود",      model:"Claude"},
+    {id:"hala",   name:"هالة",  role:"صور ٢",    model:"TAAFT Muse"},
+    {id:"rami",   name:"رامي",  role:"فيديو ٢",  model:"TAAFT"},
+    {id:"nour",   name:"نور",   role:"صوت",      model:"Gemini TTS"}
+  ];
+  var BY_ID = {};
+  MEMBERS.forEach(function(m){ BY_ID[m.id] = m; });
+
+  var events = [];
+  var lastOk = 0;
+  var firstTry = 0;
+  var seq = 0;
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  var AR = "٠١٢٣٤٥٦٧٨٩";
+  function ar(s){ return String(s).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
+  function p2(n){ return (n<10?"0":"")+n; }
+  function cairoParts(d){
+    var f = new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+    return f.format(d).split(":").map(Number);
+  }
+  function clockText(d){
+    var p = cairoParts(d);
+    return ar(p2(p[0])+":"+p2(p[1])+":"+p2(p[2]));
+  }
+  function hm(d){
+    var p = cairoParts(d);
+    return ar(p2(p[0])+":"+p2(p[1]));
+  }
+  function cairoDayKey(d){
+    return new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Cairo",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
+  }
+  function dur(ms){
+    if(ms < 0) ms = 0;
+    var s = Math.floor(ms/1000), h = Math.floor(s/3600), m = Math.floor((s%3600)/60), ss = s%60;
+    if(h > 0) return ar(h+":"+p2(m)+":"+p2(ss));
+    return ar(p2(m)+":"+p2(ss));
+  }
+  function ago(ms){
+    var s = Math.floor(ms/1000);
+    if(s < 60) return "دلوقتي";
+    var m = Math.floor(s/60);
+    if(m < 60) return "قبل " + ar(m) + (m === 1 ? " دقيقة" : (m === 2 ? " دقيقتين" : " دقيقة"));
+    var h = Math.floor(m/60);
+    if(h < 24) return "قبل " + ar(h) + (h === 1 ? " ساعة" : " ساعات");
+    var d = Math.floor(h/24);
+    return "قبل " + ar(d) + " يوم";
+  }
+
+  /* ---------- data ---------- */
+  function parseTable(data){
+    var rows = (data && data.table && data.table.rows) || [];
+    var out = [];
+    rows.forEach(function(r){
+      var c = (r.c || []).map(function(x){ return (x && x.v != null) ? String(x.v) : ""; });
+      if(!c[0] || c[0] === "ts") return;
+      var t = new Date(c[0]);
+      if(isNaN(t.getTime())) return;
+      out.push({ts:t, mid:(c[1]||"").trim(), member:(c[2]||"").trim(), tid:(c[3]||"").trim(),
+                task:(c[4]||"").trim(), kind:(c[5]||"").trim(), detail:(c[6]||"").trim(), link:(c[7]||"").trim()});
+    });
+    out.sort(function(a,b){ return a.ts - b.ts; });
+    return out;
+  }
+
+  function poll(){
+    var name = "gvizcb" + (++seq);
+    var s = document.createElement("script");
+    var settled = false;
+    function clean(){ try{ delete window[name]; }catch(e){ window[name] = undefined; } if(s.parentNode) s.parentNode.removeChild(s); }
+    window[name] = function(data){
+      if(settled) return; settled = true; clean();
+      events = parseTable(data);
+      lastOk = Date.now();
+      render();
+    };
+    s.onerror = function(){ if(settled) return; settled = true; clean(); fail(); };
+    s.src = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=responseHandler:" + name + "&sheet=" + encodeURIComponent(SHEET) + "&_=" + Date.now();
+    document.head.appendChild(s);
+    setTimeout(function(){ if(settled) return; settled = true; clean(); fail(); }, 9000);
+  }
+
+  function fail(){
+    var now = Date.now();
+    var el = $("conn"), d = $("connDot");
+    if(lastOk){
+      d.className = "dot amber";
+      el.innerHTML = "السجل مش راد من <b>" + ago(now - lastOk) + "</b> — اللي تحت آخر حالة وصلت";
+    } else {
+      d.className = "dot amber";
+      el.textContent = "مش قادر أوصل للسجل";
+    }
+  }
+
+  /* ---------- state ---------- */
+  function stateFor(mid){
+    var mine = events.filter(function(e){ return e.mid === mid; });
+    if(!mine.length) return {status:"none"};
+    var last = mine[mine.length - 1];
+    if(last.kind === "done"){
+      var prevStart = null;
+      for(var i = mine.length - 1; i >= 0; i--){
+        if(mine[i].tid === last.tid && mine[i].kind === "start"){ prevStart = mine[i]; break; }
+      }
+      return {status:"idle", task:last.task, at:last.ts, took: prevStart ? (last.ts - prevStart.ts) : null, detail:last.detail};
+    }
+    var start = last;
+    for(var j = 0; j < mine.length; j++){
+      if(mine[j].tid === last.tid && mine[j].kind === "start"){ start = mine[j]; break; }
+    }
+    if(last.kind === "note" && start === last){
+      // a note with no start of its own is information, not a running task
+      return {status:"idle", task:last.task, at:last.ts, took:null, detail:last.detail};
+    }
+    return {status:"running", task:last.task || start.task, start:start.ts, lastAt:last.ts, detail:last.detail, link:last.link};
+  }
+
+  /* ---------- render ---------- */
+  function render(){
+    var now = Date.now();
+    var states = {};
+    MEMBERS.forEach(function(m){ states[m.id] = stateFor(m.id); });
+
+    var running = MEMBERS.filter(function(m){ return states[m.id].status === "running"; });
+    var todayKey = cairoDayKey(new Date());
+    var doneToday = events.filter(function(e){ return e.kind === "done" && cairoDayKey(e.ts) === todayKey; });
+
+    $("sRunning").textContent = ar(running.length);
+    $("sDone").textContent = ar(doneToday.length);
+    var lastEv = events.length ? events[events.length - 1] : null;
+    $("sLast").textContent = lastEv ? hm(lastEv.ts) : "—";
+
+    // connection line
+    if(lastOk){
+      $("connDot").className = "dot pulse";
+      $("conn").innerHTML = "متصل بالسجل · بيتحدّث كل ٣ ثواني" + (lastEv ? " · آخر حدث <b>" + ago(now - lastEv.ts) + "</b>" : "");
+    }
+
+    // running cards
+    var rl = $("runList");
+    rl.innerHTML = "";
+    if(!running.length){
+      var e = document.createElement("div");
+      e.className = "empty";
+      e.innerHTML = lastEv
+        ? "مفيش حد شغال دلوقتي. آخر حدث في السجل كان <b>" + ago(now - lastEv.ts) + "</b> الساعة " + hm(lastEv.ts) + "."
+        : "السجل لسه فاضي. أول ما يتحط حدث، هيظهر هنا لوحده.";
+      rl.appendChild(e);
+      $("runHint").textContent = "";
+    } else {
+      $("runHint").textContent = ar(running.length) + " من " + ar(MEMBERS.length);
+      running.sort(function(a,b){ return states[b.id].start - states[a.id].start; }).forEach(function(m){
+        var st = states[m.id];
+        var card = document.createElement("div");
+        card.className = "rcard";
+        card.innerHTML =
+          '<div style="min-width:0">' +
+            '<div class="who">' + esc(m.name) + '</div>' +
+            '<div class="role">' + esc(m.role) + ' · ' + esc(m.model) + '</div>' +
+            '<div class="task">' + esc(st.task || "شغال") + '</div>' +
+          '</div>' +
+          '<div style="text-align:left">' +
+            '<div class="timer" data-start="' + st.start.toISOString() + '">' + dur(now - st.start) + '</div>' +
+            '<div class="tlabel">من ' + hm(st.start) + '</div>' +
+          '</div>';
+        rl.appendChild(card);
+      });
+    }
+
+    // team grid
+    var team = $("team");
+    team.innerHTML = "";
+    MEMBERS.forEach(function(m){
+      var st = states[m.id];
+      var cls = "mcard", badge = '<span class="badge off">مستني</span>', task = "مفيش شغل مسجل لسه", foot = "";
+      if(st.status === "running"){
+        cls = "mcard on";
+        badge = '<span class="badge on">شغال</span>';
+        task = st.task || "شغال";
+        foot = '<span data-start="' + st.start.toISOString() + '">' + dur(now - st.start) + '</span> شغال من ' + hm(st.start);
+      } else if(st.status === "idle"){
+        cls = "mcard";
+        badge = '<span class="badge done">خلص</span>';
+        task = st.task || "شغل خلص";
+        foot = "خلص " + hm(st.at) + (st.took ? " · " + dur(st.took) : "");
+      }
+      var d = document.createElement("div");
+      d.className = cls;
+      d.innerHTML =
+        '<div class="mh"><span class="mname">' + esc(m.name) + '</span>' + badge + '</div>' +
+        '<div class="mrole">' + esc(m.role) + ' · ' + esc(m.model) + '</div>' +
+        '<div class="mtask">' + esc(task) + '</div>' +
+        '<div class="mfoot">' + foot + '</div>';
+      team.appendChild(d);
+    });
+
+    // feed
+    var feed = $("feed");
+    feed.innerHTML = "";
+    var items = events.filter(function(e){ return e.kind === "done" || e.kind === "note"; }).slice(-8).reverse();
+    if(!items.length){
+      feed.innerHTML = '<div class="empty">لسه مفيش حاجة خلصت.</div>';
+    } else {
+      items.forEach(function(e){
+        var m = BY_ID[e.mid];
+        var row = document.createElement("div");
+        row.className = "frow";
+        var who = m ? m.name : (e.member || "التيم");
+        var tag = e.kind === "note" ? '<span class="ftag">تحديث</span>' : "";
+        var link = e.link ? ' <a href="' + esc(e.link) + '" target="_blank" rel="noopener">افتح</a>' : "";
+        row.innerHTML =
+          '<div class="ftime">' + hm(e.ts) + '</div>' +
+          '<div class="fbody"><b>' + esc(who) + '</b>' + tag + ' — ' + esc(e.task) +
+            (e.detail ? '<span class="fdet">' + esc(e.detail) + link + '</span>' : (link ? '<span class="fdet">' + link + '</span>' : "")) +
+          '</div>';
+        feed.appendChild(row);
+      });
+    }
+    $("feedHint").textContent = ar(items.length) + " حدث";
+
+    // stale note
+    var note = $("staleNote");
+    if(lastEv && (now - lastEv.ts) > 20 * 60 * 1000){
+      note.hidden = false;
+      note.innerHTML = "<b>مفيش حدث جديد من " + hm(lastEv.ts) + ".</b> اللي فوق هو آخر حالة متسجلة، مش شغل بيحصل دلوقتي.";
+    } else {
+      note.hidden = true;
+    }
+
+    $("counts").textContent = "السجل فيه " + ar(events.length) + " حدث" + (lastEv ? " · آخر حدث " + ago(now - lastEv.ts) : "");
+    tick();
+  }
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c];
+    });
+  }
+
+  function tick(){
+    var now = Date.now();
+    $("clock").textContent = clockText(new Date(now));
+    var nodes = document.querySelectorAll("[data-start]");
+    for(var i = 0; i < nodes.length; i++){
+      var t0 = new Date(nodes[i].getAttribute("data-start")).getTime();
+      if(!isNaN(t0)) nodes[i].textContent = dur(now - t0);
+    }
+    var lastEv = events.length ? events[events.length - 1] : null;
+    if(lastOk && lastEv){
+      $("conn").innerHTML = "متصل بالسجل · بيتحدّث كل ٣ ثواني · آخر حدث <b>" + ago(now - lastEv.ts) + "</b>";
+    }
+  }
+
+  /* ---------- boot ---------- */
+  render();
+  poll();
+  setInterval(poll, POLL_MS);
+  setInterval(tick, 1000);
+  setInterval(function(){ if(lastOk && Date.now() - lastOk > 12000) fail(); }, 5000);
+})();
+</script>
+</body>
+</html>
