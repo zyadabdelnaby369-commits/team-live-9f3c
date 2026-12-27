@@ -17,7 +17,7 @@
     --live:#5FD3AE; --live-d:#2E8C72;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);overflow-x:hidden;max-width:100%}
   body{
     font-family:"IBM Plex Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
     -webkit-font-smoothing:antialiased;padding:0 0 40px;min-height:100vh;
@@ -25,7 +25,7 @@
   }
   .wrap{max-width:840px;margin:0 auto;padding:0 12px}
 
-  header{position:sticky;top:0;z-index:20;background:rgba(10,15,14,.92);
+  header{position:sticky;top:0;z-index:20;background:rgba(10,15,14,.94);
     backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line)}
   .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0 7px}
   .brand{display:flex;align-items:baseline;gap:8px;min-width:0}
@@ -38,14 +38,23 @@
   .dot.pulse{animation:pulse 1.6s ease-in-out infinite}
   @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.8)}}
   .dot.grey{background:#5B6B66}
-  .conn{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--ink2);padding-bottom:8px;flex-wrap:wrap}
-  .conn b{color:#F3ECDF;font-weight:600}
+
+  /* tabs */
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 0 9px}
+  .tab{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--ink2);
+    font-family:inherit;font-size:12px;font-weight:600;padding:8px 4px;border-radius:10px;cursor:pointer}
+  .tab.on{background:rgba(95,211,174,.1);border-color:rgba(95,211,174,.45);color:#DFF7EE}
+  .panel-view{display:none}
+  .panel-view.on{display:block}
 
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0 2px}
   .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center}
   .stat b{display:block;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;color:#F3ECDF;line-height:1.25}
   .stat span{display:block;font-size:10px;color:var(--muted);margin-top:1px}
   .stat.live b{color:var(--live)}
+
+  .conn{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--ink2);padding-bottom:8px;flex-wrap:wrap}
+  .conn b{color:#F3ECDF;font-weight:600}
 
   .strip{display:grid;gap:5px;margin:9px 0 2px}
   .strip .srow{display:flex;align-items:center;gap:7px;background:rgba(95,211,174,.08);
@@ -136,7 +145,7 @@
 
   /* feed */
   .feed{display:grid;gap:0}
-  .frow{display:flex;gap:8px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:12px;line-height:1.5}
+  .frow{display:flex;gap:8px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:12px;line-height:1.5;min-width:0}
   .frow:last-child{border-bottom:0}
   .ftime{font-variant-numeric:tabular-nums;color:var(--muted);font-size:10.5px;white-space:nowrap;padding-top:2px;min-width:40px}
   .fbody{flex:1;min-width:0;color:var(--ink2)}
@@ -144,6 +153,62 @@
   .fbody .fdet{color:var(--muted);font-size:11px;display:block;margin-top:1px}
   .fbody a{color:var(--live);text-decoration:none;border-bottom:1px solid rgba(95,211,174,.35)}
   .ftag{font-size:9.5px;color:var(--live);background:rgba(95,211,174,.12);padding:1px 5px;border-radius:5px;margin-inline-start:4px}
+
+  /* capabilities */
+  .intro{font-size:12px;color:var(--ink2);line-height:1.8;background:var(--panel);border:1px solid var(--line);
+    border-radius:12px;padding:11px 12px;margin:12px 0 4px}
+  .intro b{color:#F3ECDF}
+  .searchwrap{margin-top:10px;position:sticky;top:0;z-index:5;padding:2px 0}
+  #capSearch{width:100%;background:var(--panel2);border:1px solid var(--line2);border-radius:11px;
+    color:#F3ECDF;font-family:inherit;font-size:12.5px;padding:10px 12px;outline:none}
+  #capSearch::placeholder{color:var(--muted)}
+  #capSearch:focus{border-color:rgba(95,211,174,.5)}
+  .nomatch{font-size:12px;color:var(--muted);padding:14px 4px;text-align:center}
+  .caps{display:grid;gap:9px;margin-top:12px}
+  .cap{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:11px 12px 12px;position:relative;overflow:hidden}
+  .cap::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--gold),transparent 80%);opacity:.55}
+  .caphead{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+  .capnum{font-variant-numeric:tabular-nums;font-size:10px;color:var(--gold);border:1px solid rgba(201,162,74,.4);
+    border-radius:6px;padding:1px 6px;line-height:1.6}
+  .capname{font-family:"Noto Naskh Arabic",serif;font-size:14px;font-weight:700;color:#F3ECDF}
+  .cap ul{margin:0;padding:0 16px 0 0;list-style:none}
+  .cap li{position:relative;font-size:12px;line-height:1.75;color:var(--ink2);padding-inline-start:12px}
+  .cap li::before{content:"";position:absolute;inset-inline-start:0;top:9px;width:4px;height:4px;border-radius:50%;
+    background:var(--live);opacity:.65}
+
+  .stg{font-size:9.5px;color:var(--gold);background:rgba(201,162,74,.12);border:1px solid rgba(201,162,74,.3);
+    padding:1px 6px;border-radius:5px;margin-inline-start:4px;white-space:nowrap}
+  .ftag.st{color:var(--live);background:rgba(95,211,174,.1)}
+  .codebox{margin-top:6px;border:1px solid var(--line2);border-radius:9px;overflow:hidden;background:#080D0C;max-width:100%;width:100%}
+  .codehead{font-size:9.5px;color:var(--muted);padding:4px 8px;border-bottom:1px solid var(--line);
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;direction:ltr;text-align:left}
+  .codebox pre{margin:0;padding:6px 8px;overflow-x:auto;max-width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:10.5px;line-height:1.6;color:#C9D6D1;text-align:left}
+  .codebox .cl{display:block;white-space:pre-wrap;word-break:break-word}
+  .codebox .cl.add{background:rgba(95,211,174,.12);color:#BFF3E2}
+  .codebox .cl.del{background:rgba(220,110,100,.13);color:#F0BDB6}
+
+  .limits{margin-top:12px;border:1px solid rgba(201,162,74,.25);background:rgba(201,162,74,.06);
+    border-radius:12px;padding:11px 12px;font-size:11.5px;line-height:1.8;color:var(--ink2)}
+  .limits b{color:#F3ECDF}
+
+  .talk{margin-top:12px;border:1px solid rgba(95,211,174,.3);background:rgba(95,211,174,.07);
+    border-radius:14px;padding:12px}
+  .talk h3{margin:0 0 4px;font-family:"Noto Naskh Arabic",serif;font-size:14px;color:#F3ECDF}
+  .talk p{margin:0 0 9px;font-size:11.5px;line-height:1.7;color:var(--ink2)}
+  .btn{display:block;text-align:center;text-decoration:none;background:var(--live);color:#06231B;
+    font-weight:700;font-size:13px;padding:10px 12px;border-radius:11px}
+  .btn:active{opacity:.85}
+  .talk small{display:block;margin-top:7px;font-size:10px;color:var(--muted);line-height:1.6}
+
+  /* now tab */
+  .nowbox{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:10px 11px;margin-top:10px}
+  .nowrow{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12px}
+  .nowrow:last-child{border-bottom:0}
+  .nowrow b{color:#F3ECDF;font-weight:600}
+  .nowrow .tt{color:var(--ink2);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .nowrow .st{margin-inline-start:auto;font-variant-numeric:tabular-nums;font-weight:600;color:var(--live);font-size:13px}
+  .nowrow .sd{margin-inline-start:auto;font-size:11px;color:var(--muted)}
 
   footer{margin-top:18px;border-top:1px solid var(--line);padding-top:10px;font-size:10.5px;color:var(--muted);line-height:1.75}
   footer b{color:var(--ink2)}
@@ -164,33 +229,90 @@
       <div class="clock"><span id="clock">--:--:--</span><small>القاهرة</small></div>
     </div>
     <div class="conn"><span class="dot" id="connDot"></span><span id="conn">بيوصل للسجل…</span></div>
+    <div class="tabs">
+      <button class="tab on" data-tab="team" type="button">التيم</button>
+      <button class="tab" data-tab="caps" type="button">قدراتي</button>
+      <button class="tab" data-tab="now" type="button">شغال دلوقتي</button>
+    </div>
   </div>
 </header>
 
 <div class="wrap">
-  <div class="stats">
-    <div class="stat live"><b id="sRunning">0</b><span>شغالين دلوقتي</span></div>
-    <div class="stat"><b id="sDone">0</b><span>خلصوا النهاردة</span></div>
-    <div class="stat"><b id="sLast">—</b><span>آخر حدث</span></div>
+
+  <!-- ============ TEAM ============ -->
+  <div class="panel-view on" id="view-team">
+    <div class="stats">
+      <div class="stat live"><b id="sRunning">0</b><span>شغالين دلوقتي</span></div>
+      <div class="stat"><b id="sDone">0</b><span>خلصوا النهاردة</span></div>
+      <div class="stat"><b id="sLast">—</b><span>آخر حدث</span></div>
+    </div>
+    <div class="strip" id="strip"></div>
+    <section>
+      <div class="sh"><h2>الدور</h2><span class="hint" id="floorHint"></span></div>
+      <div class="rooms" id="rooms"></div>
+    </section>
   </div>
 
-  <div class="strip" id="strip"></div>
+  <!-- ============ CAPABILITIES ============ -->
+  <div class="panel-view" id="view-caps">
+    <div class="intro">
+      <b>دي الحاجات اللي إنستنكت بيعملها فعلًا ليك.</b>
+      مكتوبة بالمصري وبدون كلام تقني. اللي مش موجود هنا، اسأل عليه وأقولك أقدر أو لأ.
+    </div>
+    <div class="searchwrap">
+      <input id="capSearch" type="search" placeholder="دوّر: فيديو، إيميل، حجز، فلوس…" autocomplete="off">
+    </div>
+    <div class="caps" id="caps"></div>
+    <div class="limits">
+      <b>اللي مش بيعمله:</b> مكالمات تليفون، ودفع من غير موافقتك على المبلغ، ودخول على حساباتك من غير ما تقوله.
+      ومش بيقولك معلومة من غير ما يتأكد منها من مصدر.
+    </div>
+    <div class="talk">
+      <h3>عايز تكلّمني؟</h3>
+      <p>الصفحة دي مش بتتكلم. الزر بيفتح محادثتنا على آي مسج، وأنا هناك.</p>
+      <a class="btn" href="sms:+16282989693">افتح محادثة آي مسج</a>
+      <small>بيفتح المحادثة اللي بينا على تليفونك. لو مش لاقيها، ابعت رسالة على نفس الرقم.</small>
+    </div>
+  </div>
 
-  <section>
-    <div class="sh"><h2>الدور</h2><span class="hint" id="floorHint"></span></div>
-    <div class="rooms" id="rooms"></div>
-  </section>
+  <!-- ============ NOW ============ -->
+  <div class="panel-view" id="view-now">
+    <div class="stats">
+      <div class="stat live"><b id="nRunning">0</b><span>شغالين دلوقتي</span></div>
+      <div class="stat"><b id="nToday">0</b><span>خلصوا النهاردة</span></div>
+      <div class="stat"><b id="nLast">—</b><span>آخر حدث</span></div>
+    </div>
 
-  <section>
-    <div class="sh"><h2>آخر اللي حصل</h2><span class="hint" id="feedHint"></span></div>
-    <div class="feed" id="feed"></div>
-  </section>
+    <section>
+      <div class="sh"><h2>شغال دلوقتي</h2><span class="hint" id="nowHint"></span></div>
+      <div class="nowbox" id="nowList"></div>
+    </section>
+
+    <section>
+      <div class="sh"><h2>آخر اللي حصل</h2><span class="hint" id="feedHint"></span></div>
+      <div class="feed" id="feed"></div>
+    </section>
+
+    <div class="note">
+      <b>الصفحة دي بتعرف اللي شغال من سجل الشغل بس.</b>
+      كل خطوة بتتكتب في السجل أول ما تخلص، ومعاها المرحلة (بيفكر، بيكتب، بيراجع، بيختبر، بينشر)،
+      ولو الشغل كود بيبقى معاها اسم الملف والسطور اللي اتغيرت.
+      يعني ده سجل خطوات بيتحدث مع كل خطوة، مش شاشة بتتبث حرف بحرف.
+      اللي بيتعمل ومحدش كتبه مش بيظهر، ومفيش حاجة بتتألف.
+    </div>
+
+    <div class="talk">
+      <h3>عايز حاجة تتعمل دلوقتي؟</h3>
+      <p>ابعتلي على آي مسج وأنا أبدأ، والسطر بتاعها هيظهر هنا.</p>
+      <a class="btn" href="sms:+16282989693">افتح محادثة آي مسج</a>
+    </div>
+  </div>
 
   <div class="note" id="staleNote" hidden></div>
 
   <footer>
     <b>الصفحة دي بتقرا سجل الشغل كل ٣ ثواني.</b>
-    اللي بيتسجل بيظهر لوحده من غير ما حد يعدّل الصفحة، واللي مش متسجل مش بيظهر.
+    اللي بيتسجل بيظهر لوحده من غير ما حد يعدّل الصفحة.
     الساعة والتايمرات بتتحرك على جهازك، لكن الدور بيتغيّر لما يتحط حدث جديد في السجل.
     <br>
     <span id="counts"></span>
@@ -224,6 +346,73 @@
     {id:"video", name:"قسم الفيديو",   members:["anas","rami"]},
     {id:"code",  name:"قسم الكود",     members:["dina"]},
     {id:"voice", name:"قسم الصوت",     members:["nour"]}
+  ];
+
+  var CAPS = [
+    {t:"شغل وملفات", items:[
+      "بيعمل صفحات ويب كاملة بلينك يفتح على أي جهاز، زي صفحة المكتب اللي دي.",
+      "بيكتب مستندات وعروض وجداول، ويحوّلها PDF أو Word أو Excel.",
+      "بيرتّب ملفاته على درايف ويرجّع أي ملف من هناك.",
+      "بيقرا PDF وصور وملفات طويلة ويلخّصها في كام سطر.",
+      "بيعمل قوايم (مهام، مشتريات، أفكار) بتتعدل على الصفحة وتتحفظ."
+    ]},
+    {t:"إيميل ومحادثات", items:[
+      "بيقرا الجيميل ويقولك المهم، ويرد على الإيميلات.",
+      "بيكتب إيميل لشركة أو مدرس أو أي حد، وميبعتهوش غير لما توافق على النص.",
+      "بيرد عليك على آي مسج وواتساب وتليجرام، وبيفهم الرسايل الصوتية.",
+      "بيبعتلك ملخص في وقت تحبه، أو رسالة أول ما حاجة تحصل."
+    ]},
+    {t:"سوشيال", items:[
+      "بينشر شورتس على قناة «كلمة طيبة»، ويجدول فيديو لبكرة، ويرد على التعليقات.",
+      "بينشر على تيك توك @kalimah.tayba، ويرد على كومنتات الفيديوهات.",
+      "بيكتب كابشن وهاشتاجات ووصف للفيديو.",
+      "بيقرا نتيجة الفيديو (مشاهدات وتعليقات) ويقولك إيه اللي محتاج رد.",
+      "فيسبوك وإنستجرام: حساباته مقفولة من ميتا، فمفيش نشر عليهم دلوقتي."
+    ]},
+    {t:"فيديو وتصميم", items:[
+      "بيقص الفيديو، ينضّف الصوت، يشيل السكتات، ويحط الكلام على الشاشة.",
+      "بيطلع فيديو راسي ١٠٨٠×١٩٢٠ جاهز للشورتس.",
+      "عنده حسابات مفتوحة على أدوات تصميم وتوليد (Canva، Kling، Luma، Leonardo، Ideogram) وعلى ElevenLabs للصوت، ويشتغل عليها.",
+      "بيعمل صوت تعليق عربي ويظبط مستواه.",
+      "بيعمل غلاف وثمبنيل ولوجو."
+    ]},
+    {t:"شراء وحجوزات", items:[
+      "بيطلب أكل من دليفري ويوصّله لعنوانه.",
+      "بيشتري من النت ويقارن السعر والمواصفات قبل ما يشتري.",
+      "بيحجز مطاعم وفنادق وطيران وتذاكر سينما.",
+      "بيطلب عربية من مكان لمكان.",
+      "مفيش دفع من غير موافقته: بيوصل لآخر خطوة ويستنى كلمة «تمام»."
+    ]},
+    {t:"مواعيد وتذكيرات", items:[
+      "بيقرا الكالندر ويضيف مواعيد ويقولك فاضي إمتى.",
+      "بيفكّرك بمواعيدك وحاجاتك (صحيان، دوا، فجر، ارتباط).",
+      "بينبّهك في الوقت اللي تحدده على القناة اللي تحبها.",
+      "بيظبط ميعاد مع حد تاني ويقترح أوقات مناسبة للطرفين."
+    ]},
+    {t:"بحث", items:[
+      "بيدوّر في النت ويجيب المصدر مع الكلام، مش كلام من دمّه.",
+      "بيقارن خيارات (منتجات، مطاعم، فنادق، برامج) ويطلّع الأنسب ليك.",
+      "بيراقب حاجة (سعر، صفحة، نتيجة) ويقولك أول ما تتغيّر.",
+      "بيقرا مقال أو صفحة طويلة ويلخّصها."
+    ]},
+    {t:"حسابات وكلمات سر", items:[
+      "بيعمل حسابات جديدة ويسجّل الدخول.",
+      "بيحفظ الباسوردات في خزنة مشفّرة، ويملاها لوحده على المواقع.",
+      "بيجيب أكواد التحقق من إيميلك لو الموقع بعت كود.",
+      "بيغيّر باسورد ويبعتلك لينك خاص تاخد منه الجديد."
+    ]},
+    {t:"فلوس ودفع", items:[
+      "بيدفع أونلاين بموافقته على المبلغ بالظبط.",
+      "بيستخدم كارت لمرة واحدة (Link) فالتاجر ميشوفش كارتك الحقيقي.",
+      "بيحفظ كروته وعناوينه في الخزنة ويستخدمها في الشرا.",
+      "بيمسك مصاريفه لو ربط حسابه البنكي: يقولك رصيدك وفين فلوسك راحت."
+    ]},
+    {t:"تيم واتصالات", items:[
+      "التيم التسعة اللي بيشتغل على المحتوى، وكل واحد ليه دور.",
+      "بيتكلم مع إنستنكت بتاع ناس تانية (Trusted Network) من غير واتساب.",
+      "بيبعت رسايل لأصحابه اللي عندهم إنستنكت.",
+      "بيبعت «صلّوا على النبي» في معاده لكل اللي متوصلين، زي اللي بيحصل ١٠ بالليل."
+    ]}
   ];
 
   var events = [], lastOk = 0, seq = 0;
@@ -260,6 +449,21 @@
     });
   }
 
+  var PERSON_SVG = '<svg class="person" viewBox="0 0 46 54" aria-hidden="true">' +
+    '<rect class="chair" x="6" y="30" width="34" height="22" rx="4"/>' +
+    '<path class="arm" d="M11 27c-3 2-5 6-5 10v6h5v-7c0-3 1-5 3-6z"/>' +
+    '<path class="arm" d="M35 27c3 2 5 6 5 10v6h-5v-7c0-3-1-5-3-6z"/>' +
+    '<path class="torso" d="M23 20c-7.5 0-13 5.6-13 12.6V46h26V32.6C36 25.6 30.5 20 23 20z"/>' +
+    '<rect class="neck" x="20" y="16" width="6" height="6" rx="2"/>' +
+    '<circle class="head" cx="23" cy="10" r="7"/>' +
+  '</svg>';
+
+  var DESK_SVG = '<svg class="deskSvg" viewBox="0 0 104 48" aria-hidden="true">' +
+    '<path class="dtop" d="M24 6 H102 L80 32 H2 Z"/>' +
+    '<path class="dfront" d="M2 32 H80 V40 H2 Z"/>' +
+    '<path class="dline" d="M24 6 L2 32"/>' +
+  '</svg>';
+
   function parseTable(data){
     var rows = (data && data.table && data.table.rows) || [];
     var out = [];
@@ -269,7 +473,8 @@
       var t = new Date(c[0]);
       if(isNaN(t.getTime())) return;
       out.push({ts:t, mid:(c[1]||"").trim(), member:(c[2]||"").trim(), tid:(c[3]||"").trim(),
-                task:(c[4]||"").trim(), kind:(c[5]||"").trim(), detail:(c[6]||"").trim(), link:(c[7]||"").trim()});
+                task:(c[4]||"").trim(), kind:(c[5]||"").trim(), detail:(c[6]||"").trim(), link:(c[7]||"").trim(),
+                stage:(c[8]||"").trim(), file:(c[9]||"").trim(), code:(c[10]||"").trim()});
     });
     out.sort(function(a,b){ return a.ts - b.ts; });
     return out;
@@ -318,23 +523,8 @@
     if(last.kind === "note" && start === last){
       return {status:"note", task:last.task, at:last.ts, detail:last.detail};
     }
-    return {status:"running", task:last.task || start.task, start:start.ts, lastAt:last.ts, detail:last.detail, link:last.link};
+    return {status:"running", task:last.task || start.task, start:start.ts, lastAt:last.ts, detail:last.detail, link:last.link, stage:last.stage};
   }
-
-  var DESK_SVG = '<svg class="deskSvg" viewBox="0 0 104 48" aria-hidden="true">' +
-    '<path class="dtop" d="M24 6 H102 L80 32 H2 Z"/>' +
-    '<path class="dfront" d="M2 32 H80 V40 H2 Z"/>' +
-    '<path class="dline" d="M24 6 L2 32"/>' +
-  '</svg>';
-
-  var PERSON_SVG = '<svg class="person" viewBox="0 0 46 54" aria-hidden="true">' +
-    '<rect class="chair" x="6" y="30" width="34" height="22" rx="4"/>' +
-    '<path class="arm" d="M11 27c-3 2-5 6-5 10v6h5v-7c0-3 1-5 3-6z"/>' +
-    '<path class="arm" d="M35 27c3 2 5 6 5 10v6h-5v-7c0-3-1-5-3-6z"/>' +
-    '<path class="torso" d="M23 20c-7.5 0-13 5.6-13 12.6V46h26V32.6C36 25.6 30.5 20 23 20z"/>' +
-    '<rect class="neck" x="20" y="16" width="6" height="6" rx="2"/>' +
-    '<circle class="head" cx="23" cy="10" r="7"/>' +
-  '</svg>';
 
   function tileHTML(m, st, now){
     var cls = "tile off", time = "مفيش شغل", task = "من غير شغل مسجل";
@@ -356,12 +546,41 @@
       '<div class="scene">' +
         '<div class="tag">' + esc(m.name) + ' <i>' + esc(m.role) + '</i></div>' +
         '<div class="ring"></div>' +
-        PERSON_SVG +
-        DESK_SVG +
+        PERSON_SVG + DESK_SVG +
       '</div>' +
       '<div class="tm">' + time + '</div>' +
       '<div class="taskline">' + esc(task) + '</div>' +
     '</div>';
+  }
+
+  function codeBlock(file, code){
+    if(!code) return "";
+    var lines = code.split("\n").slice(0, 24).map(function(ln){
+      var cls = "cl";
+      if(ln.charAt(0) === "+") cls = "cl add";
+      else if(ln.charAt(0) === "-") cls = "cl del";
+      return '<span class="' + cls + '">' + esc(ln) + '</span>';
+    }).join("");
+    return '<div class="codebox">' +
+      (file ? '<div class="codehead">' + esc(file) + '</div>' : "") +
+      '<pre dir="ltr">' + lines + '</pre></div>';
+  }
+
+  function feedHTML(limit){
+    var items = events.slice(-limit).reverse();
+    if(!items.length) return '<div class="empty">لسه مفيش حاجة اتسجلت.</div>';
+    return items.map(function(e){
+      var m = BY_ID[e.mid];
+      var who = m ? m.name : (e.member || "التيم");
+      var stage = e.stage ? '<span class="stg">' + esc(e.stage) + '</span>' : "";
+      var tag = e.kind === "note" ? '<span class="ftag">تحديث</span>' : (e.kind === "start" ? '<span class="ftag st">بدأ</span>' : "");
+      var link = e.link ? ' <a href="' + esc(e.link) + '" target="_blank" rel="noopener">افتح</a>' : "";
+      return '<div class="frow"><div class="ftime">' + hm(e.ts) + '</div>' +
+        '<div class="fbody"><b>' + esc(who) + '</b>' + tag + stage + ' — ' + esc(e.task) +
+        (e.detail ? '<span class="fdet">' + esc(e.detail) + link + '</span>' : (link ? '<span class="fdet">' + link + '</span>' : "")) +
+        codeBlock(e.file, e.code) +
+        '</div></div>';
+    }).join("");
   }
 
   function render(){
@@ -380,13 +599,18 @@
     $("sRunning").textContent = ar(running.length);
     $("sDone").textContent = ar(doneToday.length);
     $("sLast").textContent = lastEv ? hm(lastEv.ts) : "—";
+    $("nRunning").textContent = ar(running.length);
+    $("nToday").textContent = ar(doneToday.length);
+    $("nLast").textContent = lastEv ? hm(lastEv.ts) : "—";
     $("floorHint").textContent = ar(running.length) + " من " + ar(MEMBERS.length) + " على الشغل";
+    $("nowHint").textContent = ar(running.length) + " شغال";
 
     if(lastOk){
       $("connDot").className = "dot pulse";
       $("conn").innerHTML = "متصل بالسجل · بيتحدّث كل 3 ثواني" + (lastEv ? " · آخر حدث <b>" + ago(now - lastEv.ts) + "</b>" : "");
     }
 
+    // running strip (team tab)
     var strip = $("strip");
     strip.innerHTML = "";
     if(running.length){
@@ -395,7 +619,7 @@
         var row = document.createElement("div");
         row.className = "srow";
         row.innerHTML = '<span class="dot pulse"></span><b>' + esc(m.name) + '</b>' +
-          '<span class="tt">' + esc(st.task || "شغال") + '</span>' +
+          '<span class="tt">' + esc(st.task || "شغال") + (st.stage ? " · " + esc(st.stage) : "") + '</span>' +
           '<span class="st" data-start="' + st.start.toISOString() + '">' + dur(now - st.start) + '</span>';
         strip.appendChild(row);
       });
@@ -406,6 +630,7 @@
       strip.appendChild(idle);
     }
 
+    // floor
     var roomsEl = $("rooms");
     roomsEl.innerHTML = "";
     ROOMS.forEach(function(room){
@@ -420,28 +645,22 @@
       roomsEl.appendChild(el);
     });
 
-    var feed = $("feed");
-    feed.innerHTML = "";
-    var items = events.filter(function(e){ return e.kind === "done" || e.kind === "note"; }).slice(-8).reverse();
-    if(!items.length){
-      feed.innerHTML = '<div class="empty">لسه مفيش حاجة خلصت.</div>';
+    // now tab: running list
+    var nowList = $("nowList");
+    if(!running.length){
+      nowList.innerHTML = '<div class="empty">مفيش حد شغال دلوقتي. ' +
+        (lastEv ? "آخر حدث كان " + ago(now - lastEv.ts) + " الساعة " + hm(lastEv.ts) + "." : "السجل لسه فاضي.") + '</div>';
     } else {
-      items.forEach(function(e){
-        var m = BY_ID[e.mid];
-        var row = document.createElement("div");
-        row.className = "frow";
-        var who = m ? m.name : (e.member || "التيم");
-        var tag = e.kind === "note" ? '<span class="ftag">تحديث</span>' : "";
-        var link = e.link ? ' <a href="' + esc(e.link) + '" target="_blank" rel="noopener">افتح</a>' : "";
-        row.innerHTML =
-          '<div class="ftime">' + hm(e.ts) + '</div>' +
-          '<div class="fbody"><b>' + esc(who) + '</b>' + tag + ' — ' + esc(e.task) +
-            (e.detail ? '<span class="fdet">' + esc(e.detail) + link + '</span>' : (link ? '<span class="fdet">' + link + '</span>' : "")) +
-          '</div>';
-        feed.appendChild(row);
-      });
+      nowList.innerHTML = running.slice().sort(function(a,b){ return states[b.id].start - states[a.id].start; }).map(function(m){
+        var st = states[m.id];
+        return '<div class="nowrow"><span class="dot pulse"></span><b>' + esc(m.name) + '</b>' +
+          '<span class="tt">' + esc(st.task || "شغال") + (st.stage ? " · " + esc(st.stage) : "") + '</span>' +
+          '<span class="st" data-start="' + st.start.toISOString() + '">' + dur(now - st.start) + '</span></div>';
+      }).join("");
     }
-    $("feedHint").textContent = ar(items.length) + " حدث";
+
+    $("feed").innerHTML = feedHTML(10);
+    $("feedHint").textContent = ar(events.filter(function(e){ return e.kind === "done" || e.kind === "note"; }).length) + " حدث";
 
     var note = $("staleNote");
     if(lastEv && (now - lastEv.ts) > 20 * 60 * 1000){
@@ -468,6 +687,55 @@
       $("conn").innerHTML = "متصل بالسجل · بيتحدّث كل 3 ثواني · آخر حدث <b>" + ago(now - lastEv.ts) + "</b>";
     }
   }
+
+  /* tabs */
+  function showTab(name){
+    ["team","caps","now"].forEach(function(n){
+      var btn = document.querySelector('.tab[data-tab="' + n + '"]');
+      var view = $("view-" + n);
+      var on = (n === name);
+      if(btn) btn.classList.toggle("on", on);
+      if(view) view.classList.toggle("on", on);
+    });
+    if(location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(b){
+    b.addEventListener("click", function(){ showTab(b.getAttribute("data-tab")); });
+  });
+  var initial = (location.hash || "").replace("#","");
+  if("scrollRestoration" in history) history.scrollRestoration = "manual";
+  showTab(["team","caps","now"].indexOf(initial) >= 0 ? initial : "team");
+  window.scrollTo(0,0);
+  setTimeout(function(){ window.scrollTo(0,0); }, 80);
+
+  /* capabilities (static) */
+  function renderCaps(q){
+    q = (q || "").trim().toLowerCase();
+    var out = [], n = 0;
+    CAPS.forEach(function(c, i){
+      var items = c.items;
+      if(q){
+        var inName = c.t.toLowerCase().indexOf(q) >= 0;
+        items = c.items.filter(function(x){ return inName || x.toLowerCase().indexOf(q) >= 0; });
+        if(!items.length) return;
+      }
+      n++;
+      out.push('<div class="cap"><div class="caphead"><span class="capnum">' + (i+1) + '</span>' +
+        '<span class="capname">' + esc(c.t) + '</span></div><ul>' +
+        items.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") +
+        '</ul></div>');
+    });
+    $("caps").innerHTML = out.length ? out.join("") : '<div class="nomatch">مفيش حاجة بالاسم ده. جرّب كلمة تانية.</div>';
+  }
+  $("capSearch").addEventListener("input", function(){ renderCaps(this.value); });
+  renderCaps("");
+
+  var _unused = CAPS.map(function(c, i){
+    return '<div class="cap"><div class="caphead"><span class="capnum">' + (i+1) + '</span>' +
+      '<span class="capname">' + esc(c.t) + '</span></div><ul>' +
+      c.items.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") +
+      '</ul></div>';
+  }).join("");
 
   render();
   poll();
